@@ -1,0 +1,82 @@
+更好用的自动拾取   |   v1.0.1   |   作者发布指南
+适用于 ZED ZONE 隔离区，Steam AppID 1211600
+
+这份发布包已在本地整理好。创建工坊条目、设置依赖和公开发布均由作者本人操作。当前包没有上传记录，也不含账号资料。
+
+一、上传时选哪些文件
+
+  工坊标题       更好用的自动拾取
+  内容目录       content
+  预览图         preview.jpg
+  页面正文       Workshop-BBCode.txt，整篇复制粘贴
+  可选标签       若页面提供这些选项，可考虑 Gameplay、Mod 等
+  玩家说明       content\ZedAutoPickup\README.txt
+  首次可见性     建议先设为私密，验证订阅和加载正常后再公开
+
+工坊的内容目录只选解压后的 content 这一层。它下面保留 ZedAutoPickup 文件夹，其中包含 ZedAutoPickup.dll、mod.json、README.txt 和 NOTICE.txt。加载器会递归查找插件。不要上传整个发布包、源代码包、VDF、构建脚本、个人配置或游戏目录。预览图通过封面选项单独指定。
+
+这是 DLL 代码模组。如果上传工具只接受游戏数据包或强制转换为数据模组，应改用支持原样上传文件夹的工具。不要把 DLL 改后缀冒充 .zedmod。游戏内置上传器对本包的支持未经验证。
+
+二、在本地试用
+
+在改动模组之前退出游戏，备份常用存档，在单独的测试档中验证。
+  1. 确认已按加载器作者的说明安装代码模组加载器。
+  2. 若电脑已装旧整合版 RVAutoPickup，先将游戏目录 BepInEx\plugins\RVAutoPickup 整个文件夹移到游戏目录外的备份位置。它包含原来的 F3 总面板，移走期间总面板也会停用。原有独立导航插件无需删除。没有旧整合版可跳过此步。
+  3. 手动试用时将 content\ZedAutoPickup 整个文件夹复制到游戏目录的 Mods 下，检查最终路径为 Mods\ZedAutoPickup\ZedAutoPickup.dll。不要再复制到 BepInEx\plugins。
+  4. 由 Steam 启动。进入测试档按 Shift + F4 检查面板。首次开启用 F4。旧版配置不会被改写。若想沿用旧规则，先备份，再对照 README.txt 把需要的字段移到新配置。
+  5. 验证完毕退出游戏。验证工坊订阅前，务必先把手动安装的 ZedAutoPickup 文件夹移出游戏目录。否则本地同名 DLL 可能先被加载，掩盖订阅问题。
+  6. 如果要继续使用旧整合版，请先移走独立版并取消订阅独立版，再将旧整合版目录还原。
+
+三、创建私密条目
+
+如果已经有支持 DLL 文件夹的工坊上传工具，按第一节填写即可，不必运行脚本。如果使用 SteamCMD 做私密测试，按下面的步骤进行。Valve 将这一方式定位为作者测试用途，发布权限和审核以 Steam 实际提示为准。
+
+  1. 解压完整发布包到固定的本地目录。已存在 workshop.vdf 时直接检查内容，尤其是 contentfolder 和 previewfile 这两条本机路径。不需要重新生成。
+  2. 压缩包内未附带任何机器的绝对路径。在解压目录打开 PowerShell，执行
+     powershell.exe -NoProfile -File .\Make-WorkshopVdf.ps1
+     也可使用 PowerShell 7
+     pwsh -NoProfile -File .\Make-WorkshopVdf.ps1
+
+     脚本只生成 workshop.vdf，不登录、不上传，不会覆盖已有文件。首次新建时 appid 为 1211600，publishedfileid 为 0，visibility 为 2（私密）。本包正文较长，VDF 仅采用单行简介，完整介绍稍后贴到页面。
+  3. 需要 SteamCMD 时请通过 Valve 官方说明获取
+     https://developer.valvesoftware.com/wiki/SteamCMD
+     在 SteamCMD 的交互窗口依次输入以下命令，将示例中的账号名和绝对路径替换为自己的。密码和 Steam 令牌验证码只在本人确认的 Steam 登录界面输入，请勿保存到脚本或发给别人。
+
+     login 你的Steam登录名
+     workshop_build_item "D:/ZedAutoPickup-1.0.1/workshop.vdf"
+     quit
+
+  4. 上传成功后检查 VDF 中回写的 publishedfileid，备份此文件。若上传异常，先核实工坊个人作品列表，避免同一模组重复创建。后续更新需沿用已分配的工坊 ID。
+  5. 进入作品页面，查看 Steam 是否提示需要接受创意工坊协议。核对条目仍为私密，在编辑页面粘贴 Workshop-BBCode.txt 全文并检查排版。
+
+Valve 的 SteamCMD 示例与更新说明
+https://partner.steamgames.com/doc/features/workshop/implementation#SteamCmd
+可见性取值
+https://partner.steamgames.com/doc/api/ISteamRemoteStorage#ERemoteStoragePublishedFileVisibility
+
+四、必需物品和可选联动
+
+在工坊作品管理页的「添加／移除必需物品」中只加下面这一项，核对条目 ID。
+  ZED ZONE 代码模组加载器  |  3834614258
+  https://steamcommunity.com/sharedfiles/filedetails/?id=3834614258
+
+《末日房车》请保留在页面说明的「可选联动」段落中，勿加入必需物品，否则不玩房车的玩家也会看到前置提示。
+  末日房车 · 移动生存基地  |  3842730326
+  https://steamcommunity.com/sharedfiles/filedetails/?id=3842730326
+
+插件已经声明房车为可选依赖。Steam 页面上的必需物品关系另行设置。只在描述中粘贴链接不能建立必需关系。
+https://partner.steamgames.com/doc/api/ISteamUGC#AddDependency
+
+五、公开前检查
+
+  □ 用订阅版本启动，确认日志有「更好用的自动拾取 1.0.1 已加载」和「更好用的自动拾取 面板已就绪」。
+  □ 仅有加载器和本模组时，能看到人物清单，普通车内暂停。单独的测试环境更适合验证无房车情况，勿用依赖房车的正式存档卸载测试。
+  □ 地面放两种不同类别物品，只勾一种，另一种应留在原地。再测试分类全选后单独取消一件。重启确认清单保留且总开关关闭。
+  □ 自动搜尸开关分别测试，检查未勾选物品仍留在感染者尸体中。保留一只未搜过的尸体用于首次生成测试。
+  □ 加载房车后有双清单，步行物品进背包，驾驶位和生活舱收取的物品进该车车尾。车尾满时不应塞进人物背包。
+  □ 检查小分辨率、中文显示、鼠标操作、按键冲突。尚无真人多人结果时，在页面保留联机限制。
+  □ 工坊必需物品只有加载器，正文内房车链接可点，封面正确。核对内容后再由作者设置为公开。
+
+六、后续更新
+
+保留原始工坊 ID。若沿用 SteamCMD 上传新内容，复制已回写 ID 的 VDF，核对 contentfolder 路径，确认 title 为「更好用的自动拾取」且 previewfile 指向新版 preview.jpg。只更新内容时可移除 description 和 visibility 行，避免覆盖网页长文或把公开条目改回私密。不要把 publishedfileid 改回 0。版本变化时同步修改插件版本、mod.json、说明和更新记录。若有上传失败，先检查 Steam 的 workshop_log.txt、工坊权限、路径与预览图，再决定是否重试。
