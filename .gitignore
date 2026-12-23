@@ -1,0 +1,27 @@
+# Track the standalone mod and its build inputs only.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE*
+!/Pickup.ini
+!/preview.jpg
+!/src/
+!/tests/
+!/build/
+!/docs/
+!/verify/
+/verify/*
+!/verify/Check-Plugin.ps1
+/build/refs/
+/build/Draw-Cover.ps1
+/tests/mock-*/
+*.dll
+*.exe
+*.pdb
+*.log
+*.zip
+*.vdf
+*.user
+.env
+.env.*
